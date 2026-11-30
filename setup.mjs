@@ -47,22 +47,27 @@ export function setup(ctx) {
             replacements.set(original, url);
         }
 
-        function refreshBankImages() {
-            document.querySelectorAll("img.bank-img").forEach(img => {
-                const src = img.getAttribute("src") || "";
+        function refreshImages() {
+            for (const selector of [
+                "img.bank-img",
+                 "img.combat-equip-img"
+            ]) {
+                document.querySelectorAll(selector).forEach(img => {
+                    const src = img.getAttribute("src") || "";
 
-                for (const [original, replacement] of replacements) {
-                    if (src.endsWith("/" + original)) {
-                        img.src = replacement;
-                        break;
+                    for (const [original, replacement] of replacements) {
+                        if (src.endsWith("/" + original)) {
+                            img.src = replacement;
+                            break;
+                        }
                     }
-                }
-            });
+                });
+            }
         }
 
-        refreshBankImages();
+        refreshImages();
 
-        const observer = new MutationObserver(refreshBankImages);
+        const observer = new MutationObserver(refreshImages);
 
         observer.observe(document.body, {
             subtree: true,
