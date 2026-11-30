@@ -1,3 +1,8 @@
+/**
+ * Builds the actual zip. Or you can hand-build it with
+ * all the files here. It also generates recolours of the 
+ * Miolite equipment assets to create a purple variant.
+ */
 (async () => {
   const JSZip = (await import(
     "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm"
