@@ -1,4 +1,5 @@
 {
   "namespace": "miolitepurple",
+  "icon": "assets/armour_helmet_miolite_purple.png",
   "setup": "setup.mjs"
 }
